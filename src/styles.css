@@ -1,0 +1,194 @@
+@import 'tailwindcss';
+
+@custom-variant short (@media (max-height: 700px));
+
+@font-face {
+  font-family: 'Baloo Da 2';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-500-normal.woff2')
+    format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Baloo Da 2';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-700-normal.woff2')
+    format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Baloo Da 2';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-500-normal.woff2')
+    format('woff2');
+  unicode-range:
+    U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA,
+    U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1;
+}
+
+@font-face {
+  font-family: 'Baloo Da 2';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-700-normal.woff2')
+    format('woff2');
+  unicode-range:
+    U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA,
+    U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1;
+}
+
+@theme {
+  --color-*: initial;
+  --color-primary: #1b5ed1;
+  --color-primary-light: #2368dc;
+  --color-primary-dark: #1953be;
+  --color-primary-deep: #123f92;
+  --color-ink: #0f1f3d;
+  --color-muted: #475571;
+  --color-white: #ffffff;
+  --color-tint: #f2f6fd;
+  --color-tint-strong: #e1ecfc;
+  --color-line: #d9e5f7;
+  --color-field: #6b84b0;
+  --color-perforation: #a9c2ec;
+  --color-card-from: #f6f9ff;
+  --color-card-to: #ecf3fe;
+  --color-gold: #ffc94a;
+  --color-success: #0b6b44;
+  --color-error: #a11d33;
+  --color-warning: #fff1d6;
+  --color-warning-ink: #6b3f00;
+  --color-warning-edge: #e3a93c;
+  --color-disabled: #8a93a6;
+
+  --font-sans: 'Baloo Da 2', 'Noto Sans Bengali', system-ui, sans-serif;
+
+  --text-*: initial;
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.5;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5;
+  --text-strong: 1.125rem;
+  --text-strong--line-height: 1.5;
+  --text-answer: 1.25rem;
+  --text-answer--line-height: 1.35;
+  --text-heading: 1.5rem;
+  --text-heading--line-height: 1.35;
+  --text-title: 1.75rem;
+  --text-title--line-height: 1.35;
+  --text-answer-wide: 1.625rem;
+  --text-answer-wide--line-height: 1.35;
+  --text-question-wide: 2.75rem;
+  --text-question-wide--line-height: 1.35;
+  --text-big: 4rem;
+  --text-big--line-height: 1.2;
+  --text-countdown: 13.75rem;
+  --text-countdown--line-height: 1;
+
+  --radius-*: initial;
+  --radius-track: 2px;
+  --radius-blocks: 4px;
+  --radius-label: 6px;
+  --radius-chip: 8px;
+  --radius-control: 10px;
+  --radius-panel: 12px;
+  --radius-result: 14px;
+
+  --animate-enter: enter 160ms ease-out;
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+
+@keyframes drain {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::placeholder {
+    color: var(--color-muted);
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  .on-primary :focus-visible {
+    outline-color: var(--color-gold);
+  }
+}
+
+@utility bg-strong {
+  background-image: linear-gradient(135deg, var(--color-primary-light), var(--color-primary-dark));
+}
+
+@utility bg-soft {
+  background-image: linear-gradient(135deg, var(--color-card-from), var(--color-card-to));
+}
+
+@utility press {
+  transition: transform 100ms ease-out;
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+}
+
+@utility drain {
+  transform-origin: left;
+  animation-name: drain;
+  animation-duration: 1s;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter {
+    animation: none;
+  }
+
+  .press {
+    transition: none;
+  }
+
+  .press:active {
+    transform: none;
+  }
+
+  .drain {
+    animation-timing-function: steps(1, end);
+  }
+}

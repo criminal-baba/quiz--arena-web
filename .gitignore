@@ -1,0 +1,12 @@
+.*
+!.gitignore
+!.env.example
+!.prettierrc
+
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+*.log
+*.local
+Thumbs.db
